@@ -1,7 +1,8 @@
+#include<bits/stdc++.h>
 #include<iostream>
-#include<vector>
+#include<chrono>
 using namespace std;
-
+using namespace std::chrono;
 void merge(vector <int> &arr,int st,int mid,int end)
 {
     vector<int> temp;
@@ -49,12 +50,23 @@ void mergesort(vector <int> &arr,int st,int end)
 }
 int main()
 {
-    vector<int> arr={1,4,2,5,6,3};
-    mergesort(arr,0,arr.size()-1);
-    for(int i=0;i<arr.size();i++)
+    int m=500000;
+    vector<int> arr(m);
+
+    int n=m,j=m;
+    for(int i=0;i<n;i++)
     {
-        cout<<arr[i]<<" ";
+        arr[i]=j;
+        j--;
     }
-    cout<<"\n";
+    auto st=high_resolution_clock::now();
+     mergesort(arr,0,arr.size()-1);
+    auto end=high_resolution_clock::now();
+    auto duration = chrono::duration_cast<microseconds>(end-st);
+    // for(int i=0;i<m;i++)
+    // {
+    //     cout<<arr[i]<<" ";
+    // }
+    cout<<"time:"<<duration.count();
     return 0;
 }
