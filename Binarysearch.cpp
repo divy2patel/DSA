@@ -5,7 +5,7 @@ using namespace std;
 using namespace std::chrono;
 int Binarysearch(vector<int> &arr,int st,int end,int t)
 {
-    int mid=(st+end)/2;
+    int mid=st+(end-st)/2;
     if(arr[mid]<t)
     {
         Binarysearch(arr,mid+1,end,t);
