@@ -24,9 +24,19 @@ int Binarysearch(vector<int> &arr,int st,int end,int t)
 }
 int main()
 {
-    vector <int> arr={3,6,8,9,11,15,17,19,23,28};
+    int m=10000;
+    vector <int> arr(m);
+    int n=m;
+    for(int i=0;i<n;i++)
+    {
+        arr[i]=i;
+    }
     int st=0;
     int end=arr.size()-1;
-    int i=Binarysearch(arr,st,end,28);
-    cout<<i;
+    auto st1=high_resolution_clock::now();
+    int i=Binarysearch(arr,st,end,8765);
+    auto end1=high_resolution_clock::now();
+    auto duration = chrono::duration_cast<microseconds>(end1-st1);
+    cout<<"time:"<<duration.count()<<"\n";
+    cout<<i; 
 }
